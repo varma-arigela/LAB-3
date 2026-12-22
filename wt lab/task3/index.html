@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>REMOZZ Canteen</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+header {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #ff6600;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+section {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h2 {
+    color: #ff6600;
+}
+
+button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: black;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+.food {
+    display: inline-block;
+    background: #eee;
+    padding: 15px;
+    margin: 10px;
+    width: 200px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.food img {
+    width: 180px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.food h3 {
+    color: black;
+}
+
+.food p {
+    color: #ff6600;
+    font-weight: bold;
+}
+
+#cart {
+    background: #eee;
+    padding: 15px;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+@media(max-width:600px) {
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .food {
+        width: 80%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>REMOZZ CANTEEN</h1>
+    <p>Fresh Food, Best Taste</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#variables">Variables</a>
+    <a href="#functions">Functions</a>
+    <a href="#events">Events</a>
+    <a href="#triggers">Event Triggers</a>
+    <a href="#popups">Popups</a>
+    <a href="#menu">Food Menu</a>
+</nav>
+
+<section id="home">
+    <h2>Welcome to REMOZZ</h2>
+    <p>Welcome to our Campus Canteen. Order your favourite food online.</p>
+    <button onclick="alert('Welcome to REMOZZ Canteen!')">Welcome</button>
+</section>
+
+<section id="variables">
+    <h2>JavaScript Variables and Scope</h2>
+    <p>Variables are used to store data.</p>
+    <button onclick="showVariables()">Show Variables</button>
+    <p id="variableResult"></p>
+</section>
+
+<section id="functions">
+    <h2>JavaScript Functions</h2>
+    <p>Functions are used to perform tasks.</p>
+    <button onclick="showMessage()">Function</button>
+    <button onclick="addNumbers()">Add Numbers</button>
+    <p id="functionResult"></p>
+</section>
+
+<section id="events">
+    <h2>JavaScript Events</h2>
+
+    <button onclick="alert('Mouse Click Event')">Click Event</button>
+
+    <button ondblclick="alert('Double Click Event')">Double Click</button>
+
+    <p onmouseover="this.style.color='red'"
+       onmouseout="this.style.color='black'">
+       Move your mouse over this text.
+    </p>
+
+    <input type="text" id="keyboard" placeholder="Press any key">
+    <p id="keyResult"></p>
+
+    <input type="text" id="search" placeholder="Search food">
+    <p id="searchResult"></p>
+</section>
+
+<section id="triggers">
+    <h2>JavaScript Event Triggers</h2>
+
+    <button id="testButton">Test Event</button>
+
+    <button onclick="document.getElementById('testButton').click()">Auto Click</button>
+
+    <button onclick="removeEvent()">Remove Event</button>
+
+    <button onclick="customEvent()">Custom Event</button>
+</section>
+
+<section id="popups">
+    <h2>JavaScript Popup Boxes</h2>
+
+    <button onclick="alert('Hello Customer!')">Alert Box</button>
+
+    <button onclick="confirmOrder()">Confirm Box</button>
+
+    <button onclick="customerName()">Prompt Box</button>
+
+    <p id="nameResult"></p>
+</section>
+
+<section id="menu">
+
+    <h2>Food Menu</h2>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400" alt="Veg Fried Rice">
+        <h3>Veg Fried Rice</h3>
+        <p>₹80</p>
+        <button onclick="addCart('Veg Fried Rice',80)">Add to Cart</button>
+    </div>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1563379091339-03246963d51a?w=400" alt="Chicken Biryani">
+        <h3>Chicken Biryani</h3>
+        <p>₹150</p>
+        <button onclick="addCart('Chicken Biryani',150)">Add to Cart</button>
+    </div>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400" alt="Masala Dosa">
+        <h3>Masala Dosa</h3>
+        <p>₹60</p>
+        <button onclick="addCart('Masala Dosa',60)">Add to Cart</button>
+    </div>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400" alt="Sandwich">
+        <h3>Sandwich</h3>
+        <p>₹50</p>
+        <button onclick="addCart('Sandwich',50)">Add to Cart</button>
+    </div>
+
+    <div class="food">
+        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400" alt="Fresh Juice">
+        <h3>Fresh Juice</h3>
+        <p>₹40</p>
+        <button onclick="addCart('Fresh Juice',40)">Add to Cart</button>
+    </div>
+
+    <h2>Shopping Cart</h2>
+
+    <div id="cart">Your cart is empty</div>
+
+    <h3 id="total">Total: ₹0</h3>
+
+    <h3 id="gst">GST: ₹0</h3>
+
+    <h3 id="final">Final Amount: ₹0</h3>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+</section>
+
+<footer>
+    <p>© 2026 REMOZZ CANTEEN</p>
+    <p>Contact: remozz@gmail.com</p>
+</footer>
+
+<script>
+
+const canteenName = "REMOZZ";
+let quantity = 1;
+var price = 80;
+
+function showVariables() {
+    let food = "Fried Rice";
+
+    document.getElementById("variableResult").innerHTML =
+    "Canteen: " + canteenName +
+    "<br>Food: " + food +
+    "<br>Price: ₹" + price +
+    "<br>Quantity: " + quantity;
+
+    console.log(canteenName, food, price, quantity);
+}
+
+function showMessage() {
+    document.getElementById("functionResult").innerHTML =
+    "Welcome to REMOZZ";
+}
+
+function addNumbers() {
+    let a = 10;
+    let b = 20;
+
+    document.getElementById("functionResult").innerHTML =
+    "Addition: " + (a + b);
+}
+
+let cart = [];
+
+function addCart(name, price) {
+    let item = cart.find(x => x.name === name);
+
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({name: name, price: price, qty: 1});
+    }
+
+    updateCart();
+
+    document.getElementById("cart").dispatchEvent(new Event("cartUpdated"));
+}
+
+function updateCart() {
+    let output = "";
+    let total = 0;
+
+    cart.forEach(function(item, index) {
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+
+        output += item.name + " - ₹" + item.price +
+        " x " + item.qty + " = ₹" + subtotal;
+
+        output += "<button onclick='changeQty(" + index + ",1)'>+</button>";
+
+        output += "<button onclick='changeQty(" + index + ",-1)'>-</button>";
+
+        output += "<button onclick='removeItem(" + index + ")'>Remove</button><br><br>";
+    });
+
+    if (cart.length === 0) {
+        output = "Your cart is empty";
+    }
+
+    let tax = total * 0.05;
+    let discount = total >= 200 ? total * 0.10 : 0;
+    let finalAmount = total + tax - discount;
+
+    document.getElementById("cart").innerHTML = output;
+
+    document.getElementById("total").innerHTML =
+    "Total: ₹" + total;
+
+    document.getElementById("gst").innerHTML =
+    "GST (5%): ₹" + tax.toFixed(2);
+
+    document.getElementById("final").innerHTML =
+    "Final Amount: ₹" + finalAmount.toFixed(2);
+}
+
+function changeQty(index, value) {
+    cart[index].qty += value;
+
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function placeOrder() {
+    if (cart.length === 0) {
+        alert("Please add food to your cart");
+        return;
+    }
+
+    if (confirm("Do you want to place your order?")) {
+        let name = prompt("Enter your name");
+
+        if (name) {
+            alert("Thank you " + name + "! Your order is successful.");
+
+            cart = [];
+            updateCart();
+
+            document.dispatchEvent(new CustomEvent("orderPlaced", {
+                detail: {customer: name}
+            }));
+        }
+    }
+}
+
+function confirmOrder() {
+    if (confirm("Are you sure?")) {
+        alert("Confirmed");
+    } else {
+        alert("Cancelled");
+    }
+}
+
+function customerName() {
+    let name = prompt("Enter your name");
+
+    if (name) {
+        document.getElementById("nameResult").innerHTML =
+        "Customer Name: " + name;
+    }
+}
+
+document.getElementById("keyboard").addEventListener("keydown", function(event) {
+    document.getElementById("keyResult").innerHTML =
+    "You pressed: " + event.key;
+});
+
+document.getElementById("search").addEventListener("input", function() {
+    document.getElementById("searchResult").innerHTML =
+    "Searching: " + this.value;
+});
+
+function testEvent() {
+    alert("Event Listener Working");
+}
+
+document.getElementById("testButton").addEventListener("click", testEvent);
+
+function removeEvent() {
+    document.getElementById("testButton").removeEventListener("click", testEvent);
+    alert("Event Removed");
+}
+
+function customEvent() {
+    document.getElementById("testButton").dispatchEvent(new Event("click"));
+}
+
+document.getElementById("cart").addEventListener("cartUpdated", function() {
+    console.log("Cart Updated");
+});
+
+document.addEventListener("orderPlaced", function(event) {
+    console.log("Order placed by " + event.detail.customer);
+});
+
+window.addEventListener("load", function() {
+    console.log("Page Loaded");
+});
+
+window.addEventListener("resize", function() {
+    console.log("Window Resized");
+});
+
+window.addEventListener("scroll", function() {
+    console.log("Page Scrolled");
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("Page Ready");
+});
+
+(function() {
+    console.log("REMOZZ Canteen Started");
+})();
+
+</script>
+
+</body>
+</html>
